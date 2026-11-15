@@ -1,17 +1,27 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AppLayoutComponent } from './layout/app.layout.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { CategoriaComponent } from './inventario/components/categoria/categoria.component';
-import { AppLayoutComponent } from './layout/app.layout.component';
+import { ProductoComponent } from './inventario/components/producto/producto.component';
 
 const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: AppLayoutComponent,
     children: [
-      { path: '', redirectTo: 'perfil', pathMatch: 'full' },
-      { path: 'perfil', component: PerfilComponent },
-      { path: 'categoria', component: CategoriaComponent }
+      {
+        path: "perfil",
+        component: PerfilComponent
+      },
+      {
+        path: "categoria",
+        component: CategoriaComponent
+      },
+      {
+        path: "producto",
+        component: ProductoComponent
+      }
     ]
   }
 ];

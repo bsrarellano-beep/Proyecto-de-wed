@@ -12,11 +12,16 @@ config({
 export default new DataSource({
     type: 'postgres',
     host: process.env.HOST,
-    port: +(process.env.PORT_DB ?? 5433), // <--- Corregido: PORT_DB en lugar de PORT
+    port: +(process.env.PORT ?? 5432), 
     username: process.env.USERNAME,
     password: process.env.PASSWORD,
     database: process.env.DATABASE,
     synchronize: false, 
-    entities: ['src/**/*.entity{.ts,.js}'],
-    migrations: ['src/database/migrations/*{.ts,.js}'] // <--- Ruta limpia sin __dirname
+    
+    // 💡 CAMBIA ESTA LÍNEA EXACTAMENTE A ESTO:
+    // Al usar __dirname + '/src/**/*.entity{.ts,.js}', TypeORM buscará de forma absoluta
+    // tanto archivos de TypeScript (.ts) como los compilados (.js) evitando fallos de metadatos.
+    entities: [__dirname + '/src/**/*.entity{.ts,.js}'], 
+    
+    migrations: [__dirname + '/src/database/migrations/*.ts'] 
 });

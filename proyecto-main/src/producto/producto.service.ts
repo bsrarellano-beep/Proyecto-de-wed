@@ -2,40 +2,23 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class ProductoService {
-    private productos: any[] = [];
+  create(createProductoDto: any) {
+    return 'This action adds a new producto';
+  }
 
-    findAll(): any[] {
-        return this.productos;
-    }
+  findAll() {
+    return `This action returns all producto`;
+  }
 
-    create(prod: any) {
-        this.productos.push(prod);
-        return prod;
-    }
+  findOne(id: number) {
+    return `This action returns a #${id} producto`;
+  }
 
-    update(Nombre: string, prod: any): any {
-        const index = this.productos.findIndex(
-            existeProd => existeProd.Nombre == Nombre
-        );
+  update(id: number, updateProductoDto: any) {
+    return `This action updates a #${id} producto`;
+  }
 
-        if (index != -1) {
-            this.productos[index] = prod;
-            return prod;
-        }
-
-        return null;
-    }
-
-    delete(Nombre: string): any {
-        const index = this.productos.findIndex(
-            existeProd => existeProd.Nombre == Nombre
-        );
-
-        if (index != -1) {
-            const productoEliminado = this.productos.splice(index, 1);
-            return productoEliminado[0];
-        }
-
-        return null;
-    }
+  delete(id: number) {
+    return `This action removes a #${id} producto`;
+  }
 }

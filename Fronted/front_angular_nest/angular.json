@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "cli": {
-    "cache": {
-      "enabled": false
-    }
-  },
   "newProjectRoot": "projects",
   "projects": {
     "front_angular_nest": {
@@ -72,7 +67,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "prebundle": false
+            "prebundle": false,
+            "port": 4202
           },
           "configurations": {
             "production": {
@@ -110,6 +106,12 @@
           }
         }
       }
+    }
+  },
+  "cli": {
+    "cache": {
+      "enabled": true,
+      "path": "C:/Users/User/AppData/Local/angular-cache/front_angular_nest"
     }
   }
 }
