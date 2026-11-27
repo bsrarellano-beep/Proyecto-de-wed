@@ -1,23 +1,42 @@
-POST http://127.0.0.1:3000/auth/register
+@baseUrl = http://127.0.0.1:3000
+
+### 1. Registrar usuario
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "name":"prueba",
-    "email":"bea.polo@yavirac.edu.ec",
+    "name": "Usuario Prueba",
+    "email": "prueba@gmail.com",
     "password": "123456"
 }
 
-### login sin conexion a BDD
-
-POST http://127.0.0.1:3000/auth/login
+### 2. Login con el usuario registrado
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "name": "prueba2",
-    "email": "rp2@hm.com",
-    "password": "1234567"
+    "email": "prueba@gmail.com",
+    "password": "123456"
 }
 
-### Obtener usuarios (Ruta corregida y protegida)
-GET http://127.0.0.1:3000/users
-Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsImlkIjoxLCJpYXQiOjE3ODIxMzI3NDEsImV4cCI6MTc4MjEzMjgwMX0.JUpjCNI8KbOtPj9LI59LyhxwqLlWbcIjX36xFA64roo
+### 3. Login con el administrador creado por el seeder
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@gmail.com",
+    "password": "123456"
+}
+
+### 4. Login con el usuario del seeder en back_nest_angular3
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "bsr.arellano@yavirac.edu.ec",
+    "password": "123456"
+}
+
+### 5. Obtener usuarios (pega aquí el token del paso anterior)
+GET {{baseUrl}}/users
+Authorization: Bearer PEGA_AQUI_EL_TOKEN

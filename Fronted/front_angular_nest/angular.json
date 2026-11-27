@@ -66,10 +66,6 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
-          "options": {
-            "prebundle": false,
-            "port": 4202
-          },
           "configurations": {
             "production": {
               "buildTarget": "front_angular_nest:build:production"
@@ -106,12 +102,6 @@
           }
         }
       }
-    }
-  },
-  "cli": {
-    "cache": {
-      "enabled": true,
-      "path": "C:/Users/User/AppData/Local/angular-cache/front_angular_nest"
     }
   }
 }

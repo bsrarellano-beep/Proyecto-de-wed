@@ -1,0 +1,27 @@
+@baseUrl = http://127.0.0.1:3000
+
+### 1. Listar productos
+GET {{baseUrl}}/producto
+
+### 2. Crear producto
+POST {{baseUrl}}/producto
+Content-Type: application/json
+
+{
+    "nombre": "Teclado Gamer",
+    "precio": "39.90",
+    "stock": 12,
+    "imagen": "https://ejemplo.com/teclado.jpg",
+    "descripcion": "Teclado mecánico RGB",
+    "estado": true,
+    "categoriaId": 1
+}
+
+### 3. Buscar productos por nombre
+GET {{baseUrl}}/producto/back?q=teclado
+
+### 4. Ordenar por precio
+GET {{baseUrl}}/producto/back?sort=asc
+
+### 5. Buscar, ordenar y paginar combinado
+GET {{baseUrl}}/producto/back?page=1&q=teclado&sort=asc
