@@ -9,6 +9,9 @@ import { PasswordModule } from 'primeng/password';
 import { RippleModule } from 'primeng/ripple';
 import { TableModule } from 'primeng/table';
 import { ToolbarModule } from 'primeng/toolbar';
+import { ChartModule } from 'primeng/chart';
+import { TagModule } from 'primeng/tag';
+import { DividerModule } from 'primeng/divider';
 
 const PrimeNgModules = [
   ButtonModule,
@@ -19,7 +22,10 @@ const PrimeNgModules = [
   ToolbarModule,
   DropdownModule,
   CheckboxModule,
-  RippleModule
+  RippleModule,
+  ChartModule,
+  TagModule,
+  DividerModule
 ];
 
 @NgModule({

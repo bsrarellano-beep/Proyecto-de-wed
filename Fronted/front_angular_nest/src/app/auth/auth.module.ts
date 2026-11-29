@@ -7,12 +7,16 @@ import { PrimengModule } from '../primeng/primeng.module';
 import { AuthRoutingModule } from './auth-routing.module';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
+import { RecuperarComponent } from './components/recuperar/recuperar.component';
+import { RestablecerComponent } from './components/restablecer/restablecer.component';
 import { AuthService } from './services/auth.service';
 
 @NgModule({
   declarations: [
     LoginComponent,
-    RegisterComponent
+    RegisterComponent,
+    RecuperarComponent,
+    RestablecerComponent
   ],
   providers: [
     AuthService

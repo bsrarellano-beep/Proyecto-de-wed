@@ -11,14 +11,21 @@ import { ProductoModule } from './modules/producto/producto.module';
 import { RoleModule } from './modules/role/role.module';
 import { ClienteModule } from './modules/cliente/cliente.module';
 import { PedidoModule } from './modules/pedido/pedido.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
-    AuthModule, 
-    UsersModule, 
-    DatabaseModule, 
-    ConfigModule, 
-    CategoriaModule, PersonaModule, ProductoModule, RoleModule, ClienteModule, PedidoModule
+    AuthModule,
+    UsersModule,
+    DatabaseModule,
+    ConfigModule,
+    CategoriaModule,
+    PersonaModule,
+    ProductoModule,
+    RoleModule,
+    ClienteModule,
+    PedidoModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],

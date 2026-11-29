@@ -1,0 +1,53 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <img src="assets/layout/images/logo-dark.svg" alt="Logo" class="auth-logo">
+
+    <div class="auth-icon">
+      <i class="pi pi-lock text-4xl" style="color: var(--primary-color)"></i>
+    </div>
+    <h1 class="auth-title">Nueva contraseña</h1>
+    <p class="auth-subtitle">Elige una contraseña segura para tu cuenta</p>
+
+    <div *ngIf="mensajeExito" class="auth-success" role="alert">
+      <i class="pi pi-check-circle mr-2"></i>{{ mensajeExito }}
+    </div>
+
+    <div *ngIf="errorMensaje" class="auth-alert" role="alert">
+      <i class="pi pi-exclamation-triangle mr-2"></i>{{ errorMensaje }}
+    </div>
+
+    <form *ngIf="!mensajeExito" [formGroup]="claveForm" (ngSubmit)="guardarClave()" novalidate>
+      <div class="auth-field">
+        <label for="nueva-clave" class="auth-label">Nueva contraseña</label>
+        <p-password formControlName="password" inputId="nueva-clave" placeholder="Mínimo 8 caracteres, letras y números"
+          [feedback]="true" [toggleMask]="true" inputStyleClass="w-full"
+          [inputStyle]="{ padding: '0.875rem 1rem' }" styleClass="w-full"></p-password>
+        <small *ngIf="claveForm.get('password')?.invalid && (claveForm.get('password')?.dirty || enviado)"
+          class="auth-error-text">
+          La contraseña debe tener al menos 8 caracteres, letras y números.
+        </small>
+      </div>
+
+      <div class="auth-field">
+        <label for="confirmar-clave" class="auth-label">Confirmar nueva contraseña</label>
+        <p-password formControlName="confirmPassword" inputId="confirmar-clave" placeholder="Repite la contraseña"
+          [feedback]="false" [toggleMask]="true" inputStyleClass="w-full"
+          [inputStyle]="{ padding: '0.875rem 1rem' }" styleClass="w-full"></p-password>
+        <small *ngIf="(claveForm.get('confirmPassword')?.invalid || claveForm.hasError('noCoinciden')) && enviado"
+          class="auth-error-text">
+          Las contraseñas no coinciden.
+        </small>
+      </div>
+
+      <button pButton pRipple type="submit" class="auth-button p-button-lg" [disabled]="cargando || !token">
+        <span *ngIf="!cargando">Guardar contraseña</span>
+        <span *ngIf="cargando">Guardando...</span>
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a class="auth-link" routerLink="/auth/login">Ir al inicio de sesión</a>
+      <a class="auth-link" routerLink="/auth/recuperar">Solicitar otro enlace</a>
+    </div>
+  </div>
+</div>

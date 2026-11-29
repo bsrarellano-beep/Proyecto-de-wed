@@ -24,23 +24,23 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Inventario',
                 items: [
-                    { label: 'Categoria', icon: 'pi pi-fw pi-id-card', routerLink: ['/admin/categoria'] },
-                    { label: 'Producto', icon: 'pi pi-fw pi-check-square', routerLink: ['/admin/producto'] }
+                    { label: 'Categoria', icon: 'pi pi-fw pi-tags', routerLink: ['/admin/categoria'] },
+                    { label: 'Producto', icon: 'pi pi-fw pi-box', routerLink: ['/admin/producto'] }
                 ]
             },
             {
                 label: 'Pedidos',
                 items: [
-                    { label: 'Lista Pedidos', icon: 'pi pi-fw pi-eye', routerLink: ['/admin/pedido'] },
-                    { label: 'Nuevo Pedidos', icon: 'pi pi-fw pi-globe', routerLink: ['/admin/pedido/nuevo'] },
+                    { label: 'Lista Pedidos', icon: 'pi pi-fw pi-list', routerLink: ['/admin/pedido'] },
+                    { label: 'Nuevo Pedido', icon: 'pi pi-fw pi-shopping-cart', routerLink: ['/admin/pedido/nuevo'] },
                     { label: 'Clientes', icon: 'pi pi-fw pi-users', routerLink: ['/admin/cliente'] }
                 ]
             },
             {
                 label: 'Roles y Usuario',
                 items: [
-                    { label: 'Usuarios', icon: 'pi pi-fw pi-users', routerLink: ['/admin/usuario'] },
-                    { label: 'Roles', icon: 'pi pi-fw pi-mobile', routerLink: ['/admin/role'] }
+                    { label: 'Usuarios', icon: 'pi pi-fw pi-user-edit', routerLink: ['/admin/usuario'] },
+                    { label: 'Roles', icon: 'pi pi-fw pi-shield', routerLink: ['/admin/role'] }
                 ]
             }
         ];

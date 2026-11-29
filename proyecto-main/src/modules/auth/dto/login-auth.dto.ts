@@ -1,13 +1,15 @@
-import { IsEmail, IsNotEmpty, MaxLength, MinLength } from "class-validator";
-import { User } from "../interfaces/user.interface";
+import { IsBoolean, IsNotEmpty, IsOptional, MaxLength } from 'class-validator';
 
-export class LoginAuthDto implements User { // 👈 'L' mayúscula aplicada aquí
-    @IsEmail()
-    @IsNotEmpty()
-    email: string;
+export class LoginAuthDto {
+  @IsNotEmpty({ message: 'Escribe tu usuario o correo electrónico.' })
+  @MaxLength(255, { message: 'El usuario o correo es demasiado largo.' })
+  identificador!: string;
 
-    @MinLength(6)
-    @MaxLength(25)
-    @IsNotEmpty()
-    password!: string;
+  @IsNotEmpty({ message: 'Escribe tu contraseña.' })
+  @MaxLength(72, { message: 'La contraseña es demasiado larga.' })
+  password!: string;
+
+  @IsOptional()
+  @IsBoolean()
+  rememberMe?: boolean;
 }

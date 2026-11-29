@@ -1,0 +1,41 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <img src="assets/layout/images/logo-dark.svg" alt="Logo" class="auth-logo">
+
+    <div class="auth-icon">
+      <i class="pi pi-envelope text-4xl" style="color: var(--primary-color)"></i>
+    </div>
+    <h1 class="auth-title">Recuperar contraseña</h1>
+    <p class="auth-subtitle">Escribe tu correo o usuario y te enviaremos un enlace para crear una nueva contraseña</p>
+
+    <div *ngIf="mensajeExito" class="auth-success" role="alert">
+      <i class="pi pi-check-circle mr-2"></i>{{ mensajeExito }}
+      <div class="mt-2">En desarrollo, el enlace también aparece en la consola del servidor.</div>
+    </div>
+
+    <div *ngIf="errorMensaje" class="auth-alert" role="alert">
+      <i class="pi pi-exclamation-triangle mr-2"></i>{{ errorMensaje }}
+    </div>
+
+    <form [formGroup]="correoForm" (ngSubmit)="enviarEnlace()" novalidate>
+      <div class="auth-field">
+        <label for="identificador" class="auth-label">Correo o usuario</label>
+        <input id="identificador" type="text" pInputText formControlName="identificador"
+          placeholder="tu@correo.com o tu.usuario" class="auth-input" autocomplete="username">
+        <small *ngIf="correoForm.get('identificador')?.invalid && (correoForm.get('identificador')?.dirty || enviado)"
+          class="auth-error-text">
+          Escribe tu correo o usuario.
+        </small>
+      </div>
+
+      <button pButton pRipple type="submit" class="auth-button p-button-lg" [disabled]="cargando">
+        <span *ngIf="!cargando">Enviar enlace</span>
+        <span *ngIf="cargando">Enviando...</span>
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a class="auth-link" routerLink="/auth/login">Volver al inicio de sesión</a>
+    </div>
+  </div>
+</div>
