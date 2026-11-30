@@ -1,0 +1,66 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <img src="assets/layout/images/logo-dark.svg" alt="Logo" class="auth-logo">
+
+    <div class="auth-icon">
+      <i class="pi pi-user-plus text-5xl" style="color: var(--primary-color)"></i>
+    </div>
+    <h1 class="auth-title">Crear cuenta</h1>
+    <p class="auth-subtitle">Regístrate para empezar a usar el panel</p>
+
+    <div *ngIf="errorMensaje" class="auth-alert" role="alert">
+      <i class="pi pi-exclamation-triangle mr-2"></i>{{ errorMensaje }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="crearCuenta()" novalidate>
+      <div class="auth-field">
+        <label for="nombre" class="auth-label">Usuario</label>
+        <input id="nombre" type="text" pInputText formControlName="name" placeholder="Nombre de usuario"
+          class="auth-input w-full" autocomplete="username">
+        <small *ngIf="registerForm.get('name')?.invalid && (registerForm.get('name')?.dirty || enviado)"
+          class="auth-error-text">
+          Escribe un usuario de hasta 50 caracteres.
+        </small>
+      </div>
+
+      <div class="auth-field">
+        <label for="correo" class="auth-label">Correo electrónico</label>
+        <input id="correo" type="email" pInputText formControlName="email" placeholder="tu@correo.com"
+          class="auth-input w-full" autocomplete="email">
+        <small *ngIf="registerForm.get('email')?.invalid && (registerForm.get('email')?.dirty || enviado)"
+          class="auth-error-text">
+          Escribe un correo electrónico válido.
+        </small>
+      </div>
+
+      <div class="auth-field">
+        <label for="clave" class="auth-label">Contraseña</label>
+        <p-password formControlName="password" inputId="clave" placeholder="Mínimo 8 caracteres, letras y números"
+          [feedback]="true" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full"></p-password>
+        <small *ngIf="registerForm.get('password')?.invalid && (registerForm.get('password')?.dirty || enviado)"
+          class="auth-error-text">
+          La contraseña debe tener al menos 8 caracteres, letras y números.
+        </small>
+      </div>
+
+      <div class="auth-field">
+        <label for="confirmar" class="auth-label">Confirmar contraseña</label>
+        <p-password formControlName="confirmPassword" inputId="confirmar" placeholder="Repite tu contraseña"
+          [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full"></p-password>
+        <small *ngIf="(registerForm.get('confirmPassword')?.invalid || registerForm.hasError('noCoinciden')) && enviado"
+          class="auth-error-text">
+          Las contraseñas no coinciden.
+        </small>
+      </div>
+
+      <button pButton pRipple type="submit" class="auth-button p-button-lg w-full" [disabled]="cargando">
+        <span *ngIf="!cargando">Crear cuenta e ingresar</span>
+        <span *ngIf="cargando">Creando cuenta...</span>
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a class="auth-link" routerLink="/auth/login">¿Ya tienes cuenta? Inicia sesión</a>
+    </div>
+  </div>
+</div>
