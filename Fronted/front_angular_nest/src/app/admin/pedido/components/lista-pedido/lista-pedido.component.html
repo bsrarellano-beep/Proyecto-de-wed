@@ -1,0 +1,67 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card px-4 py-4">
+      <h5 class="mb-3">Lista de Pedidos</h5>
+      <p-table [value]="pedidos" [loading]="loading" [paginator]="true" [rows]="10" responsiveLayout="scroll" dataKey="id">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pedido>
+          <tr>
+            <td>{{pedido.id}}</td>
+            <td>{{pedido.fecha | date:'yyyy-MM-dd'}}</td>
+            <td>{{pedido.cliente?.nombre_completo || '-'}}</td>
+            <td>{{pedido.observaciones || '-'}}</td>
+            <td>
+              <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-info mr-2" (click)="verProductos(pedido)" pTooltip="Ver productos"></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="5" class="text-center p-3">No hay pedidos.</td></tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="visible" header="Productos del Pedido" [modal]="true" [style]="{width: '700px'}">
+  <ng-template pTemplate="content">
+    <div *ngIf="pedidoSeleccionado" class="mb-3">
+      <div><strong>Pedido #:</strong> {{pedidoSeleccionado.id}}</div>
+      <div><strong>Cliente:</strong> {{pedidoSeleccionado.cliente?.nombre_completo || '-'}}</div>
+    </div>
+    <p-table [value]="pedidoSeleccionado?.pedidoProducto || []" responsiveLayout="scroll">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-pp>
+        <tr>
+          <td>{{pp.producto?.id}}</td>
+          <td>{{pp.producto?.nombre}}</td>
+          <td>{{pp.producto?.precio | currency:'USD'}}</td>
+          <td>{{pp.cantidad}}</td>
+          <td>{{ (pp.producto?.precio || 0) * (pp.cantidad || 0) | currency:'USD' }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="5" class="text-center p-3">Sin productos.</td></tr>
+      </ng-template>
+    </p-table>
+    <div class="flex justify-content-end mt-3">
+      <span class="text-xl font-bold">Total: {{ totalPedido(pedidoSeleccionado) | currency:'USD' }}</span>
+    </div>
+  </ng-template>
+</p-dialog>

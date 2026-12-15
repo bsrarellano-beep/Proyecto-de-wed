@@ -1,0 +1,105 @@
+/* PrimeNG & Tema Sakai */
+@import "primeng/resources/themes/lara-light-indigo/theme.css";
+
+$gutter: 1rem;
+@import "assets/layout/styles/layout/layout.scss";
+
+/* PrimeNG Core & Icons */
+@import "primeng/resources/primeng.min.css";
+@import "primeflex/primeflex.scss";
+@import "primeicons/primeicons.css";
+
+/* Fondo general del panel administrativo */
+.layout-wrapper {
+    background: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #0f172a 55%, #090d16 100%) !important;
+    color: #f8fafc !important;
+}
+
+/* Barra superior (Topbar) */
+.layout-topbar {
+    background: rgba(15, 23, 42, 0.75) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.25) !important;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4) !important;
+    color: #ffffff !important;
+}
+.layout-topbar .layout-topbar-logo span,
+.layout-topbar .layout-topbar-button,
+.layout-topbar .layout-menu-button {
+    color: #e2e8f0 !important;
+}
+.layout-topbar .layout-topbar-button:hover,
+.layout-topbar .layout-menu-button:hover {
+    background: rgba(139, 92, 246, 0.2) !important;
+    color: #c084fc !important;
+}
+
+/* Menú lateral (Sidebar) */
+.layout-sidebar {
+    background: rgba(30, 27, 75, 0.55) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 92, 246, 0.25) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45) !important;
+}
+.layout-menu .layout-root-menuitem > .layout-menuitem-root-text {
+    color: #a78bfa !important;
+    letter-spacing: 0.08em;
+}
+.layout-menu ul a {
+    color: #cbd5e1 !important;
+    border-radius: 10px !important;
+    transition: all 0.25s ease !important;
+}
+.layout-menu ul a:hover {
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #ffffff !important;
+}
+.layout-menu ul a.active-route {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.35)) !important;
+    border: 1px solid rgba(168, 85, 247, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Tarjetas principales, tablas y diálogos de PrimeNG */
+.card {
+    background: rgba(30, 41, 59, 0.65) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+    color: #f1f5f9 !important;
+}
+.p-datatable .p-datatable-thead > tr > th {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: #c4b5fd !important;
+    border-color: rgba(148, 163, 184, 0.15) !important;
+}
+.p-datatable .p-datatable-tbody > tr {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+.p-datatable .p-datatable-tbody > tr:hover {
+    background: rgba(99, 102, 241, 0.12) !important;
+}
+.p-datatable .p-datatable-tbody > tr > td {
+    border-color: rgba(148, 163, 184, 0.12) !important;
+}
+.p-paginator {
+    background: rgba(15, 23, 42, 0.6) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(148, 163, 184, 0.15) !important;
+}
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+}
+.layout-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.15) !important;
+    color: #94a3b8 !important;
+}

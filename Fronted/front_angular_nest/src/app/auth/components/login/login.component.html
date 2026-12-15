@@ -1,0 +1,46 @@
+﻿<div class="login-wrapper min-h-screen flex align-items-center justify-content-center p-3">
+    <div class="bg-blur bg-blur-1"></div>
+    <div class="bg-blur bg-blur-2"></div>
+    <div class="bg-blur bg-blur-3"></div>
+
+    <div class="glass-card p-5 border-round-2xl shadow-8 text-center" style="max-width: 450px; width: 100%; z-index: 10;">
+        <div class="mb-5">
+            <img [src]="'assets/layout/images/logo-' + (layoutService.config().colorScheme === 'light' ? 'dark' : 'white') + '.svg'" alt="Sakai logo" class="mb-4 w-6rem flex-shrink-0" style="filter: brightness(0) invert(1);">
+            <div class="text-3xl font-medium mb-2" style="color:#fff;">Bienvenido</div>
+            <span style="color:#cbd5e1;">Inicia sesión para continuar</span>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="funIngresar()" class="text-left">
+            <div *ngIf="errorMensaje" class="p-3 mb-4 border-round" style="background: rgba(239,68,68,0.18); color: #fecaca; border:1px solid rgba(239,68,68,0.35);" role="alert">
+                <i class="pi pi-exclamation-triangle mr-2"></i>{{ errorMensaje }}
+            </div>
+
+            <label for="email1" class="block text-xl font-medium mb-2">Correo electrónico</label>
+            <input id="email1" type="email" placeholder="admin@mail.com" pInputText formControlName="email" class="w-full mb-2" style="padding:1rem">
+            <small *ngIf="loginForm.get('email')?.invalid && (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)" class="block mb-4" style="color:#fca5a5;">
+                Ingresa un correo válido.
+            </small>
+
+            <label for="password1" class="block font-medium text-xl mb-2">Contraseña</label>
+            <input id="password1" type="password" placeholder="Contraseña" pInputText formControlName="password" class="w-full mb-2" style="padding:1rem">
+            <small *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)" class="block mb-4" style="color:#fca5a5;">
+                La contraseña es obligatoria.
+            </small>
+
+            <div class="flex align-items-center justify-content-between mb-5 gap-3 flex-wrap">
+                <div class="flex align-items-center">
+                    <p-checkbox id="rememberme1" [binary]="true" class="mr-2"></p-checkbox>
+                    <label for="rememberme1" style="color:#e2e8f0;">Recordarme</label>
+                </div>
+                <a class="font-medium no-underline ml-2 text-right cursor-pointer" style="color: #c4b5fd">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button pButton pRipple type="submit" [label]="cargando ? 'Ingresando...' : 'Ingresar'" class="w-full p-3 text-xl" [disabled]="cargando"></button>
+
+            <div class="text-center mt-5">
+                <span style="color:#cbd5e1;">¿No tienes cuenta? </span>
+                <a routerLink="/auth/register" class="font-medium no-underline cursor-pointer" style="color: #d8b4fe">Regístrate</a>
+            </div>
+        </form>
+    </div>
+</div>

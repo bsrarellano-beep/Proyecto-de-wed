@@ -1,0 +1,130 @@
+﻿<div class="grid">
+  <div class="col-12 md:col-7">
+    <div class="card px-4 py-4">
+      <h5 class="mb-3">Productos</h5>
+      <p-table #dt [value]="products" [loading]="loading" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5,10,20]"
+        [globalFilterFields]="['nombre','id']" responsiveLayout="scroll" dataKey="id">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-content-end">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input pInputText type="text" [(ngModel)]="filtro" (input)="dt.filterGlobal(filtro,'contains')" placeholder="Buscar producto..." />
+            </span>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Imagen</th>
+            <th>Precio</th>
+            <th>CategorÃ­a</th>
+            <th>Stock</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr>
+            <td>{{product.id}}</td>
+            <td>{{product.nombre}}</td>
+            <td>
+              <p-image *ngIf="product.image" [src]="product.image" [alt]="product.nombre" width="40" [preview]="true"></p-image>
+              <span *ngIf="!product.image" class="text-400">-</span>
+            </td>
+            <td>{{product.precio | currency:'USD'}}</td>
+            <td>{{product.categoria?.nombre || '-'}}</td>
+            <td>{{product.stock}}</td>
+            <td>
+              <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-success" (click)="addcarrito(product)"></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="7" class="text-center p-3">No hay productos.</td></tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+
+  <div class="col-12 md:col-5">
+    <div class="card px-4 py-4 mb-3">
+      <h5 class="mb-3">Carrito</h5>
+      <p-table [value]="carrito" responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cant.</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-prod>
+          <tr>
+            <td>{{prod.nombre}}</td>
+            <td>{{prod.precio | currency:'USD'}}</td>
+            <td>
+              <div class="flex align-items-center gap-2">
+                <button pButton pRipple icon="pi pi-minus" class="p-button-rounded p-button-text p-button-sm" (click)="reducirCantidad(prod)"></button>
+                <span>{{prod.cantidad}}</span>
+                <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-text p-button-sm" (click)="aumentarCantidad(prod)"></button>
+              </div>
+            </td>
+            <td>
+              <button pButton pRipple icon="pi pi-times" class="p-button-rounded p-button-danger p-button-sm" (click)="quitarCarrito(prod)"></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr><td colspan="4" class="text-center p-3 text-500">Carrito vacÃ­o.</td></tr>
+        </ng-template>
+      </p-table>
+      <div class="flex justify-content-end mt-3">
+        <span class="text-xl font-bold">Total: {{ totalCarrito | currency:'USD' }}</span>
+      </div>
+    </div>
+
+    <div class="card px-4 py-4 mb-3">
+      <h5 class="mb-3">Cliente</h5>
+      <div class="p-inputgroup mb-3">
+        <input type="text" pInputText [(ngModel)]="buscar_cliente" placeholder="Buscar por DNI o nombre..." (keyup.enter)="buscarCliente()" />
+        <button type="button" pButton pRipple icon="pi pi-search" (click)="buscarCliente()"></button>
+      </div>
+      <button pButton pRipple label="Nuevo Cliente" icon="pi pi-user-plus" class="p-button-outlined mb-3" (click)="abrirNuevoCliente()"></button>
+
+      <div *ngIf="cliente_seleccionado && cliente_seleccionado.id" class="surface-100 border-round p-3">
+        <div class="font-bold mb-2 text-primary">Cliente seleccionado</div>
+        <div><strong>ID:</strong> {{cliente_seleccionado.id}}</div>
+        <div><strong>Nombre:</strong> {{cliente_seleccionado.nombre_completo}}</div>
+        <div><strong>DNI:</strong> {{cliente_seleccionado.dni}}</div>
+        <div><strong>TelÃ©fono:</strong> {{cliente_seleccionado.telefono || '-'}}</div>
+      </div>
+    </div>
+
+    <div class="card px-4 py-4">
+      <h5 class="mb-3">Pedido</h5>
+      <button pButton pRipple label="Generar Pedido" icon="pi pi-check" class="p-button-lg w-full" (click)="generarPedido()" [disabled]="carrito.length === 0 || !cliente_seleccionado?.id"></button>
+    </div>
+  </div>
+</div>
+
+<p-dialog [(visible)]="visible_nuevoCliente" header="Nuevo Cliente" [modal]="true" [style]="{width: '420px'}" class="p-fluid">
+  <ng-template pTemplate="content">
+    <div class="field">
+      <label for="nc_nombre">Nombre completo</label>
+      <input id="nc_nombre" type="text" pInputText [(ngModel)]="cliente_nuevo.nombre_completo" />
+    </div>
+    <div class="field">
+      <label for="nc_dni">DNI</label>
+      <input id="nc_dni" type="text" pInputText [(ngModel)]="cliente_nuevo.dni" />
+    </div>
+    <div class="field">
+      <label for="nc_tel">TelÃ©fono</label>
+      <input id="nc_tel" type="text" pInputText [(ngModel)]="cliente_nuevo.telefono" />
+    </div>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="visible_nuevoCliente=false"></button>
+    <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="guardarCliente()"></button>
+  </ng-template>
+</p-dialog>
+

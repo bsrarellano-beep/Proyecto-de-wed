@@ -1,0 +1,105 @@
+﻿<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+                        <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()"></button>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="right">
+                    <button pButton pRipple label="Exportar" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
+                </ng-template>
+            </p-toolbar>
+
+            <p-table #dt [value]="products" [lazy]="true" [loading]="loading" [totalRecords]="totalRecords"
+                [rows]="rows" [paginator]="true" [rowsPerPageOptions]="[10,20,30]" [showCurrentPageReport]="true"
+                currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} productos" [rowHover]="true" dataKey="id"
+                (onLazyLoad)="loadProductos($event)">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Administrar Productos</h5>
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" [(ngModel)]="buscador" (keyup)="buscar($event)" placeholder="Buscar..." class="w-full sm:w-auto" />
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="id">Id <p-sortIcon field="id"></p-sortIcon></th>
+                        <th pSortableColumn="nombre">Nombre <p-sortIcon field="nombre"></p-sortIcon></th>
+                        <th>Imagen</th>
+                        <th pSortableColumn="precio">Precio <p-sortIcon field="precio"></p-sortIcon></th>
+                        <th>Categoría</th>
+                        <th pSortableColumn="stock">Stock <p-sortIcon field="stock"></p-sortIcon></th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product>
+                    <tr>
+                        <td style="width:8%; min-width:4rem;">{{product.id}}</td>
+                        <td style="width:20%; min-width:10rem;">{{product.nombre}}</td>
+                        <td style="width:14%; min-width:8rem;">
+                            <p-image *ngIf="product.image" [src]="getImagenUrl(product.image)" [alt]="product.nombre" width="60" [preview]="true"></p-image>
+                            <span *ngIf="!product.image" class="text-500">Sin imagen</span>
+                        </td>
+                        <td style="width:12%; min-width:8rem;">{{product.precio | currency:'USD'}}</td>
+                        <td style="width:14%; min-width:8rem;">{{product.categoria?.nombre || product.categoria_id || '-'}}</td>
+                        <td style="width:10%; min-width:6rem;">{{product.stock}}</td>
+                        <td style="width:22%; min-width:12rem;">
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-image" class="p-button-rounded p-button-info mr-2" (click)="openDialogImagen(product.id)" pTooltip="Imagen"></button>
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editProduct(product)"></button>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="deleteProduct(product)"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr><td colspan="7" class="text-center p-4">No hay productos registrados.</td></tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog [(visible)]="productDialog" [style]="{width: '520px'}" header="Producto" [modal]="true" class="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" pInputText id="nombre" [(ngModel)]="product.nombre" required />
+            <small class="p-error" *ngIf="submitted && !product.nombre">El nombre es obligatorio.</small>
+        </div>
+        <div class="formgrid grid">
+            <div class="field col">
+                <label for="precio">Precio</label>
+                <p-inputNumber id="precio" [(ngModel)]="product.precio" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="2" [min]="0"></p-inputNumber>
+                <small class="p-error" *ngIf="submitted && (product.precio === null || product.precio === undefined)">El precio es obligatorio.</small>
+            </div>
+            <div class="field col">
+                <label for="stock">Stock</label>
+                <p-inputNumber id="stock" [(ngModel)]="product.stock" [min]="0"></p-inputNumber>
+                <small class="p-error" *ngIf="submitted && (product.stock === null || product.stock === undefined)">El stock es obligatorio.</small>
+            </div>
+        </div>
+        <div class="field">
+            <label for="categoria">Categoría</label>
+            <p-dropdown id="categoria" [options]="categorias" optionLabel="nombre" optionValue="id" [(ngModel)]="product.categoriaId" placeholder="Seleccione una categoría" appendTo="body"></p-dropdown>
+            <small class="p-error" *ngIf="submitted && !product.categoriaId">La categoría es obligatoria.</small>
+        </div>
+        <div class="field">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" pInputTextarea [(ngModel)]="product.descripcion" rows="3"></textarea>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Guardar" icon="pi pi-check" class="p-button-text" (click)="saveProduct()" [loading]="loading"></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog header="Actualizar Imagen" [(visible)]="visible" [modal]="true" [style]="{width: '420px'}">
+    <p class="mb-3">Id Producto: {{producto_id}}</p>
+    <p-fileUpload name="demo[]" [customUpload]="true" (uploadHandler)="subirImagen($event)" [multiple]="false" accept="image/*" chooseLabel="Elegir" uploadLabel="Subir" cancelLabel="Cancelar"></p-fileUpload>
+</p-dialog>
